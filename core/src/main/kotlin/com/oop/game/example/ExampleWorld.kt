@@ -86,8 +86,8 @@ class ExampleWorld(
     )
 
     private val bullet = ExampleBullet(
-        x = 50f,
-        y = worldHeight - 100f,
+        x = kotlin.random.Random.nextFloat()*worldWidth, // Random.nextFloat()를 이용하여 0.0f~1.0f사이의 무작위 실수 얻은 후 월드의 너비, 높이 곱하면 무작위 좌표
+        y = kotlin.random.Random.nextFloat()*worldHeight
 
     )
 
@@ -141,7 +141,10 @@ class ExampleWorld(
     private fun updateInPlay(delta: Float) {
         bulletSpawnAccumulator += delta
         if (bulletSpawnAccumulator >= 10f) {
-            val newBullet = ExampleBullet(worldWidth / 2, worldHeight / 2)
+            val randomX = kotlin.random.Random.nextFloat()*worldWidth
+            val randomY = kotlin.random.Random.nextFloat()*worldHeight
+
+            val newBullet = ExampleBullet(randomX, randomY)
             add(newBullet)
             bulletSpawnAccumulator = 0f
         }
