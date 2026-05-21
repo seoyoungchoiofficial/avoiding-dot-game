@@ -8,6 +8,8 @@ import com.oop.game.GameObject
 class ExampleBullet(
     x: Float,
     y: Float,
+    private val dirX: Float, //가로 방향 (-1왼, 0정지, 1오)
+    private val dirY: Float // 상동
 ): GameObject(
    x,y,40f, 40f) {
 
@@ -21,8 +23,11 @@ class ExampleBullet(
 
     override fun update(delta: Float) {
         // 이동 로직 (기존 유지)
-        x += 150 * delta
-        y += 150 * delta
+        x += 150 * dirX * delta // dirX, dirY하면 -방향으로도 움직일 수 있음. 전엔 못 했음...
+        y += 150 * dirY * delta
+        /* dirX, dirY는 이동하는 내내 유지,
+        randomDirX, randomDirY는 처음에 정해지는 랜덤 값. 값은 같음. 이용되는 순간, 범위가 다름.
+         */
 
         // 3초 타이머
         lifeTime -= delta
