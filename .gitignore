@@ -1,0 +1,8 @@
+.gradle/
+build/
+.idea/
+local.properties
+out/
+*.class
+*.lock
+*.bin
