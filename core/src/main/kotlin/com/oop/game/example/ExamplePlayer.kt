@@ -36,7 +36,9 @@ class ExamplePlayer(
     //   src/main/resources/player.png 에 위치.
     private val texture = Texture(Gdx.files.internal("player.png"))
 
-    private val speed = 200f
+    val originalSpeed = 200f
+    var speed = originalSpeed
+    var hp = 3
 
     override fun update(delta: Float) {
         if (InputHandler.isKeyPressed(InputHandler.LEFT))  x -= speed * delta

@@ -13,7 +13,7 @@ class ExampleBullet(
 ): GameObject(
    x,y,40f, 40f) {
 
-    private var lifeTime = 3.0f
+    private var lifeTime = 10.0f
     private var alive = true // 💡 실제 상태를 저장할 변수
 
     // 💡 부모의 함수를 재정의해서 내 'alive' 변수 값을 알려줌
@@ -23,8 +23,8 @@ class ExampleBullet(
 
     override fun update(delta: Float) {
         // 이동 로직 (기존 유지)
-        x += 150 * dirX * delta // dirX, dirY하면 -방향으로도 움직일 수 있음. 전엔 못 했음
-        y += 150 * dirY * delta
+        x += 100 * dirX * delta // dirX, dirY하면 -방향으로도 움직일 수 있음. 전엔 못 했음
+        y += 100 * dirY * delta
         /* dirX, dirY는 이동하는 내내 유지,
         randomDirX, randomDirY는 처음에 정해지는 랜덤 값. 값은 같음. 이용되는 순간, 범위가 다름.
          */

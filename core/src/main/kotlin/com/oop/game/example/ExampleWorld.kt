@@ -85,7 +85,7 @@ class ExampleWorld(
         maxY = worldHeight
     )
 
-    private val bullet = ExampleBullet(
+    private var bullet = ExampleBullet(
         x = kotlin.random.Random.nextFloat()*worldWidth, // Random.nextFloat()를 이용하여 0.0f~1.0f사이의 무작위 실수 얻은 후 월드의 너비, 높이 곱하면 무작위 좌표
         y = kotlin.random.Random.nextFloat()*worldHeight,
         dirX = 1f,
@@ -108,6 +108,9 @@ class ExampleWorld(
     private val tileSize = 64f
 
     private var bulletSpawnAccumulator = 0f
+    private var collideCheck = 0f
+    private var slowDurationTime = 3.0f
+    private var isSlowed = false
 
 
 
@@ -121,7 +124,6 @@ class ExampleWorld(
     init {
         add(player)
         add(enemy)
-        add(bullet)
     }
 
     /**
@@ -149,8 +151,8 @@ class ExampleWorld(
             var randomDirY = directions.random()
 
 
-            val newBullet = ExampleBullet(enemy.x, enemy.y, randomDirX, randomDirY)
-            add(newBullet)
+            bullet = ExampleBullet(enemy.x, enemy.y, randomDirX, randomDirY)
+            add(bullet)
             bulletSpawnAccumulator = 0f
         }
 
@@ -168,9 +170,29 @@ class ExampleWorld(
         updateAllObjects(delta)
 
         // 4. 충돌 체크 및 정리
-        if (player.collidesWith(enemy)) {
-            state = GameState.GAME_OVER
+        collideCheck += delta
+        if (player.collidesWith(other = enemy)) {
+            if(collideCheck>2f){
+                player.hp-=1
+                collideCheck = 0f
+            }
+            if(player.hp==0) state = GameState.GAME_OVER
         }
+
+        if(player.collidesWith(other = bullet)){
+            player.speed = player.originalSpeed/2
+            slowDurationTime = 3.0f
+            isSlowed = true
+        }
+
+        if(isSlowed){
+            slowDurationTime -= delta
+            if(slowDurationTime <= 0 ){
+                player.speed = player.originalSpeed
+                isSlowed = false
+            }
+        }
+
 
         removeDead() // 죽은 총알(3초 지난 것)을 여기서 실제로 지움.
     }
@@ -251,7 +273,7 @@ class ExampleWorld(
         // 1) UI 텍스트 (화면 고정) — 좌측 상단 HP 표시.
         //    카메라가 움직여도 항상 이 위치에 있다.
         drawTextOnScreen(
-            text = "HP: 3",
+            text = "HP: ${player.hp}",
             x = 10f,
             y = screenHeight - 10f,   // 화면 y 축은 위로 증가 → 맨 위가 screenHeight
             color = Color.YELLOW,
