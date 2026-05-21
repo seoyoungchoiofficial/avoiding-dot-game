@@ -172,7 +172,7 @@ class ExampleWorld(
             state = GameState.GAME_OVER
         }
 
-        removeDead() // 죽은 총알(3초 지난 것)을 여기서 실제로 지움
+        removeDead() // 죽은 총알(3초 지난 것)을 여기서 실제로 지움.
     }
 
     /** GAME_OVER 상태에서 매 프레임 처리 — ESC 입력만 감시한다. */
