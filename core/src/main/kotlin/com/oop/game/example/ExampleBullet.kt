@@ -29,7 +29,7 @@ class ExampleBullet(
         randomDirX, randomDirY는 처음에 정해지는 랜덤 값. 값은 같음. 이용되는 순간, 범위가 다름.
          */
 
-        // 3초 타이머
+        // 3초 타이머 설정하기
         lifeTime -= delta
         if (lifeTime <= 0) {
             alive = false // 💡 시간이 다 되면 변수를 false로 바꿈!
