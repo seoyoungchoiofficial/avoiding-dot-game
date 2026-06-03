@@ -38,17 +38,19 @@ class ExamplePlayer(
 
     val originalSpeed = 200f
     var speed = originalSpeed
-    var hp = 3
+    var hp = 100
 
     override fun update(delta: Float) {
         if (InputHandler.isKeyPressed(InputHandler.LEFT))  x -= speed * delta
         if (InputHandler.isKeyPressed(InputHandler.RIGHT)) x += speed * delta
-        if (InputHandler.isKeyPressed(InputHandler.UP))    y += speed * delta
         if (InputHandler.isKeyPressed(InputHandler.DOWN))  y -= speed * delta
+        if (InputHandler.isKeyPressed(InputHandler.UP)) y += speed * delta
+
 
         // 월드 경계 안쪽으로 가두기.
         x = x.coerceIn(0f, worldWidth - width)
         y = y.coerceIn(0f, worldHeight - height)
+
     }
 
     /**

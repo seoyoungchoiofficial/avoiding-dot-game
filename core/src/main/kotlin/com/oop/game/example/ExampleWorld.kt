@@ -81,15 +81,15 @@ class ExampleWorld(
         y = worldHeight - 100f,
         minX = 0f,
         maxX = worldWidth,
-        minY = 0f,
+        minY = worldHeight *(2f/3f), // 화면 상단부 1/3만 돌아다닐 수 있게 최소 y 값 변경
         maxY = worldHeight
     )
 
     private var bullet = ExampleBullet(
         x = kotlin.random.Random.nextFloat()*worldWidth, // Random.nextFloat()를 이용하여 0.0f~1.0f사이의 무작위 실수 얻은 후 월드의 너비, 높이 곱하면 무작위 좌표
         y = kotlin.random.Random.nextFloat()*worldHeight,
-        dirX = 1f,
-        dirY = 1f
+        dirX = 0f,
+        dirY = -1f // x, y, dirX, dirY가 다 있어야 bullet 생성 가능. 모두 쓰는 대신 dirX를 0으로 설정
 
     )
 
@@ -145,10 +145,14 @@ class ExampleWorld(
     private fun updateInPlay(delta: Float) {
         bulletSpawnAccumulator += delta
         if (bulletSpawnAccumulator >= 10f) {
-            val directions = listOf(-1f, 0f, 1f)
+            val directions = listOf(-1f) //, 0f, 1f 있었는데 어차피 내려오기만 할 거니까 필요 없음.
 
             var randomDirX = directions.random() // 위에서 리스트 만들어 놨으니까 그 위에서 랜덤하게 하나 고르도록 함.
             var randomDirY = directions.random()
+
+            if (randomDirX == 0f && randomDirY == 0f) {
+                randomDirY = -1f // 만약 둘 다 0이라면 밑으로 내려가도록 함.
+            }
 
 
             bullet = ExampleBullet(enemy.x, enemy.y, randomDirX, randomDirY)
@@ -183,6 +187,7 @@ class ExampleWorld(
             player.speed = player.originalSpeed/2
             slowDurationTime = 3.0f
             isSlowed = true
+
         }
 
         if(isSlowed){
