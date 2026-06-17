@@ -109,6 +109,7 @@ class ExampleWorld(
 
     private var bulletSpawnAccumulator = 0f
     private var collideCheck = 0f
+    private var bulletCollideCheck = 3.0f
     private var slowDurationTime = 3.0f
     private var isSlowed = false
 
@@ -144,7 +145,7 @@ class ExampleWorld(
     /** IN_PLAY 상태에서 매 프레임 처리 — 카메라 이동, 객체 갱신, 충돌 체크. */
     private fun updateInPlay(delta: Float) {
         bulletSpawnAccumulator += delta
-        if (bulletSpawnAccumulator >= 10f) {
+        if (bulletSpawnAccumulator >= 1f) {
             val directions = listOf(-1f) //, 0f, 1f 있었는데 어차피 내려오기만 할 거니까 필요 없음.
 
             var randomDirX = directions.random() // 위에서 리스트 만들어 놨으니까 그 위에서 랜덤하게 하나 고르도록 함.
@@ -175,18 +176,23 @@ class ExampleWorld(
 
         // 4. 충돌 체크 및 정리
         collideCheck += delta
+        bulletCollideCheck += delta
+
         if (player.collidesWith(other = enemy)) {
             if(collideCheck>2f){
                 player.hp-=1
                 collideCheck = 0f
             }
-            if(player.hp==0) state = GameState.GAME_OVER
+            if(player.hp==0) state = GameState.GAME_OVER // 총알이 밑으로 안 내려오기 때문에 사실상 필요 없음.
         }
 
         if(player.collidesWith(other = bullet)){
             player.speed = player.originalSpeed/2
             slowDurationTime = 3.0f
             isSlowed = true
+
+            player.hp-=5
+            if(player.hp<=0) state = GameState.GAME_OVER
 
         }
 

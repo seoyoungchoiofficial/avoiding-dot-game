@@ -23,8 +23,8 @@ class ExampleBullet(
 
     override fun update(delta: Float) {
         // 이동 로직 (기존 유지)
-        x += 0 // 90 * dirX * delta // dirX, dirY하면 -방향으로도 움직일 수 있음. 전엔 못 했음.., 내려가게만 하기 위해 0으로 설정. 혹시 몰라서 뒤에 남겨 놓음.
-        y += 200 * dirY * delta
+        x += 0 // 90 * dirX * delta // dirX, dirY하면 -방향으로도 움직일 수 있음. 전엔 못 했음, 내려가게만 하기 위해 0으로 설정. 혹시 몰라서 뒤에 남겨 놓음.
+        y += 500 * dirY * delta
         /* dirX, dirY는 이동하는 내내 유지,
         randomDirX, randomDirY는 처음에 정해지는 랜덤 값. 값은 같음. 이용되는 순간, 범위가 다름.
          */
