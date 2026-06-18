@@ -338,18 +338,27 @@ class ExampleWorld(
             x = 10f,
             y = screenHeight - 10f,   // 화면 y 축은 위로 증가 → 맨 위가 screenHeight
             color = Color.YELLOW,
-            scale = 1.2f
+            scale = 1.5f
         )
 
-        // 2) 월드 텍스트 (월드 좌표) — 월드 정중앙에 "WORLD CENTER".
-        //    WASD 로 카메라를 움직이면 이 글자도 화면에서 움직인다.
-        //drawTextInWorld(
-            //text = "WORLD CENTER",
-            //worldX = worldWidth / 2 - 70f,
-            //worldY = worldHeight / 2,
-            //color = Color.CYAN,
-            //scale = 1.5f
-        //)
+        drawTextOnScreen(
+            text = "SCORE: $score",
+            x = 10f,
+            y = screenHeight - 40f, // HP보다 약간 아래쪽에 배치
+            color = Color.GREEN,
+            scale = 1.5f
+        )
+
+        /* 2) 월드 텍스트 (월드 좌표) — 월드 정중앙에 "WORLD CENTER".
+            //WASD 로 카메라를 움직이면 이 글자도 화면에서 움직인다.
+        drawTextInWorld(
+            text = "WORLD CENTER",
+            worldX = worldWidth / 2 - 70f,
+            worldY = worldHeight / 2,
+            color = Color.CYAN,
+            scale = 1.5f
+        )
+         */
     }
 
     /** 게임 오버 시 화면 중앙에 띄우는 안내 메시지. */
