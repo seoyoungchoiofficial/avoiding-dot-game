@@ -40,7 +40,7 @@ class ExampleBullet(
 
 
 
-    private val texture = Texture(Gdx.files.internal("bullet.png"))
+    private val texture = Texture(Gdx.files.internal("enemyBullet.png"))
 
 
     override fun draw(batch: SpriteBatch) {

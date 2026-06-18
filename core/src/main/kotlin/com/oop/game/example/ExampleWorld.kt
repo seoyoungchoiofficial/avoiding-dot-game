@@ -293,13 +293,13 @@ class ExampleWorld(
 
         // 2) 월드 텍스트 (월드 좌표) — 월드 정중앙에 "WORLD CENTER".
         //    WASD 로 카메라를 움직이면 이 글자도 화면에서 움직인다.
-        drawTextInWorld(
-            text = "WORLD CENTER",
-            worldX = worldWidth / 2 - 70f,
-            worldY = worldHeight / 2,
-            color = Color.CYAN,
-            scale = 1.5f
-        )
+        //drawTextInWorld(
+            //text = "WORLD CENTER",
+            //worldX = worldWidth / 2 - 70f,
+            //worldY = worldHeight / 2,
+            //color = Color.CYAN,
+            //scale = 1.5f
+        //)
     }
 
     /** 게임 오버 시 화면 중앙에 띄우는 안내 메시지. */

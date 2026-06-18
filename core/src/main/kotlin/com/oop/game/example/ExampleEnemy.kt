@@ -31,10 +31,10 @@ class ExampleEnemy(
     private val maxX: Float,
     private val minY: Float,
     private val maxY: Float
-) : GameObject(x, y, 40f, 40f) {
+) : GameObject(x, y, 120f, 120f) {
 
     // 이미지 로딩 — src/main/resources/enemy.png.
-    private val texture = Texture(Gdx.files.internal("enemy.png"))
+    private val texture = Texture(Gdx.files.internal("enemyImage.png"))
 
     private val speed = 200f
 

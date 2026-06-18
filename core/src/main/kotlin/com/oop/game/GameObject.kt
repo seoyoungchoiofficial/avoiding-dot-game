@@ -85,7 +85,7 @@ abstract class GameObject(
      *              batch.draw(texture, x, y, w, h) 한 줄만 적으면 된다.
      *
      * 이미지 로딩은 보통 객체의 init 또는 프로퍼티 초기화 시점에 한 번 한다:
-     *   private val texture = Texture(Gdx.files.internal("player.png"))
+     *   private val texture = Texture(Gdx.files.internal("playerImage.png"))
      */
     abstract fun draw(batch: SpriteBatch)
 

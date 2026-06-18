@@ -28,13 +28,13 @@ class ExamplePlayer(
     y: Float,
     private val worldWidth: Float,
     private val worldHeight: Float
-) : GameObject(x, y, 30f, 30f) {
+) : GameObject(x, y, 100f, 100f) {
 
     // 이미지 로딩.
     //   Gdx.files.internal: 클래스패스(자원 폴더)에서 파일을 찾아 읽는다.
     //   Texture 는 GPU 메모리에 이미지를 올린 핸들이다.
     //   src/main/resources/player.png 에 위치.
-    private val texture = Texture(Gdx.files.internal("player.png"))
+    private val texture = Texture(Gdx.files.internal("playerImage.png"))
 
     val originalSpeed = 200f
     var speed = originalSpeed
