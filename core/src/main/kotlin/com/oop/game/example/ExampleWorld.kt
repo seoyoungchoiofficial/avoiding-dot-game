@@ -85,13 +85,18 @@ class ExampleWorld(
         maxY = worldHeight
     )
 
-    private var bullet = ExampleBullet(
-        x = kotlin.random.Random.nextFloat()*worldWidth, // Random.nextFloat()를 이용하여 0.0f~1.0f사이의 무작위 실수 얻은 후 월드의 너비, 높이 곱하면 무작위 좌표
-        y = kotlin.random.Random.nextFloat()*worldHeight,
-        dirX = 0f,
-        dirY = -1f // x, y, dirX, dirY가 다 있어야 bullet 생성 가능. 모두 쓰는 대신 dirX를 0으로 설정
+    // 여러 총알을 기억할 리스트
+    private val enemyBullets = mutableListOf<ExampleBullet>()
+    private val playerBullets = mutableListOf<PlayerBullet>()
+    private var score = 0
+    private var playerFireCooldown = 0f
 
-    )
+    //private var bullet = ExampleBullet(
+       // x = kotlin.random.Random.nextFloat()*worldWidth, // Random.nextFloat()를 이용하여 0.0f~1.0f사이의 무작위 실수 얻은 후 월드의 너비, 높이 곱하면 무작위 좌표
+        //y = kotlin.random.Random.nextFloat()*worldHeight,
+       // dirX = 0f,
+        //dirY = -1f // x, y, dirX, dirY가 다 있어야 bullet 생성 가능. 모두 쓰는 대신 dirX를 0으로 설정
+    //)
 
     // 현재 게임 상태 — 입력/충돌에 따라 IN_PLAY ↔ GAME_OVER 로 전환된다.
     private var state = GameState.IN_PLAY
@@ -145,6 +150,7 @@ class ExampleWorld(
     /** IN_PLAY 상태에서 매 프레임 처리 — 카메라 이동, 객체 갱신, 충돌 체크. */
     private fun updateInPlay(delta: Float) {
         bulletSpawnAccumulator += delta
+        /*
         if (bulletSpawnAccumulator >= 1f) {
             val directions = listOf(-1f) //, 0f, 1f 있었는데 어차피 내려오기만 할 거니까 필요 없음.
 
@@ -160,7 +166,34 @@ class ExampleWorld(
             add(bullet)
             bulletSpawnAccumulator = 0f
         }
+        원래 bulletSpawn 로직인데 혹시몰라서 남겨놓음
+        */
+        if (bulletSpawnAccumulator >= 1f) {
+            val directions = listOf(-1f)
+            var randomDirX = directions.random()
+            var randomDirY = directions.random()
 
+            if (randomDirX == 0f && randomDirY == 0f) {
+                randomDirY = -1f
+            }
+            val newBullet = ExampleBullet(enemy.x, enemy.y, randomDirX, randomDirY)
+            add(newBullet)
+            //충돌 체크를 위해 리스트에 저장
+            enemyBullets.add(newBullet)
+            bulletSpawnAccumulator = 0f
+        }
+
+        //플레이어 총알 발사 로직
+        playerFireCooldown += delta
+        if (InputHandler.isKeyPressed(InputHandler.SPACE) && playerFireCooldown >= 0.3f) {
+
+            // 💡 ExampleBullet 대신 우리가 새로 만든 PlayerBullet을 생성합니다!
+            val newPlayerBullet = PlayerBullet(player.x + 15f, player.y + 30f, 0f, 1f)
+
+            add(newPlayerBullet)
+            playerBullets.add(newPlayerBullet)
+            playerFireCooldown = 0f
+        }
         // 2. 카메라 이동 (기존에 있던 것)
         val cameraSpeed = 200f * delta
         if (InputHandler.isKeyPressed(InputHandler.W)) offsetY += cameraSpeed
@@ -186,24 +219,41 @@ class ExampleWorld(
             if(player.hp==0) state = GameState.GAME_OVER // 총알이 밑으로 안 내려오기 때문에 사실상 필요 없음.
         }
 
-        if(player.collidesWith(other = bullet)){
-            player.speed = player.originalSpeed/2
-            slowDurationTime = 3.0f
-            isSlowed = true
+        val bulletIterator = enemyBullets.iterator()
+        while (bulletIterator.hasNext()) {
+            val b = bulletIterator.next()
 
-            player.hp-=5
-            if(player.hp<=0) state = GameState.GAME_OVER
+            if (player.collidesWith(other = b)) {
+                player.speed = player.originalSpeed / 2
+                slowDurationTime = 3.0f
+                isSlowed = true
 
+                player.hp -= 20
+                if (player.hp <= 0) state = GameState.GAME_OVER
+                bulletIterator.remove()
+
+            }
         }
+        // 플레이어 총알 적 충돌 체크
+        val pBulletIterator = playerBullets.iterator()
+        while (pBulletIterator.hasNext()) {
+            val pb = pBulletIterator.next()
 
-        if(isSlowed){
+            // 적이 플레이어의 총알(pb)과 부딪혔는가?
+            if (enemy.collidesWith(other = pb)) {
+                score += 10 // ◀ 포인트(점수) 증가!
+
+                remove(pb)             // 월드에서 총알 제거
+                pBulletIterator.remove() // 리스트에서 총알 제거
+            }
+        }
+        if (isSlowed) {
             slowDurationTime -= delta
-            if(slowDurationTime <= 0 ){
+            if (slowDurationTime <= 0) {
                 player.speed = player.originalSpeed
                 isSlowed = false
             }
         }
-
 
         removeDead() // 죽은 총알(3초 지난 것)을 여기서 실제로 지움.
     }
